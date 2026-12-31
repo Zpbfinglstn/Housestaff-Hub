@@ -1,0 +1,12 @@
+{
+  "common": {
+    "Guidelines": ["guideline", "consensus statement", "practice advisory", "recommendations for", "position statement"],
+    "Landmark Study": ["landmark", "seminal", "pivotal", "practice-changing", "game-chang"],
+    "Clinical Trial / RCT": ["randomized", "randomised", "rct", "clinical trial", "double-blind", "placebo"],
+    "Meta-Analysis / Systematic Review": ["meta-analy", "metaanaly", "systematic review", "cochrane", "pooled analysis"],
+    "Basic Science": ["animal model", "in vitro", "in vivo", "mouse model", "murine", "pathophysiology"],
+    "Quality Improvement": ["quality improvement", "plan-do-study-act", "care bundle", "run chart", "quality metric"],
+    "Recommended": ["recommended reading", "must-read", "key article"],
+    "Required": ["required reading", "mandatory reading", "core curriculum"]
+  }
+}

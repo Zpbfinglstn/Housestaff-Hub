@@ -1,0 +1,28 @@
+# Housestaff Hub. There is nothing to edit and no other file to create.
+# Start it, open http://YOUR-SERVER:8480 and choose your passwords.
+# To publish it, point your reverse proxy or tunnel at that same address.
+name: housestaff-hub
+
+services:
+  app:
+    build: .
+    image: housestaff-hub
+    # Use the image if it is already built, build it here if it is not.
+    pull_policy: never
+    restart: unless-stopped
+    # Docker's built-in network: no new network is created, so none can clash
+    # with the ones already on your server.
+    network_mode: bridge
+    ports:
+      # If 8480 is already in use, change the first number.
+      - "8480:8000"
+    volumes:
+      # To keep the data in a folder you choose, replace "data" with its full path,
+      # for example /docker/housestaff-hub:/data
+      - data:/data
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  # All your data: database, uploaded files, keys and backups made on the server.
+  data:

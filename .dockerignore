@@ -1,0 +1,17 @@
+# Allowlist: only what the Dockerfile copies can reach the build context.
+*
+!api
+!frontend
+
+**/.env*
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.db
+**/.pytest_cache
+api/data
+api/tests
+api/requirements.txt
+api/requirements-dev.txt
+frontend/dist
+**/node_modules

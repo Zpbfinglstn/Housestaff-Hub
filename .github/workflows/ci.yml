@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    # The tests alone take about 8 minutes on a desktop computer.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r api/requirements.lock -r api/requirements-dev.txt
+      - run: python -m pytest tests/ -q -p no:cacheprovider
+        working-directory: api
+        env:
+          HF_HUB_OFFLINE: "1"
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Exactly what a new user does: no settings, no extra files.
+      - name: Start with nothing configured, then run first-time setup
+        run: |
+          docker compose up -d --wait --wait-timeout 180
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8480/api/fellows)" = 401
+          body="$(printf '{"chief_password":"%s","fellow_password":"%s","time_zone":"UTC"}' \
+            "$(openssl rand -hex 16)" "$(openssl rand -hex 16)")"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8480/api/auth/setup \
+            -H 'Content-Type: application/json' -H 'X-Requested-With: housestaff-hub' -d "$body")" = 201
+          docker compose exec -T app python -m manage backup
+      - if: failure()
+        run: docker compose logs

@@ -1,0 +1,58 @@
+{
+  "Transitional Year": {
+    "General Medicine": ["general medicine", "internal medicine", "primary care", "hospital medicine"],
+    "Emergency Care": ["emergency department", "emergency medicine", "acute care", "triage"],
+    "Critical Care": ["critical care", "intensive care", "critically ill", "mechanical ventilation"],
+    "Cardiology": ["cardiac", "cardiovascular", "myocardial", "heart failure", "atrial fibrillation"],
+    "Infectious Disease": ["infection", "sepsis", "antibiotic", "pneumonia"],
+    "Surgery and Perioperative Care": ["surgical", "perioperative", "postoperative", "surgery"],
+    "Pediatrics": ["children", "pediatric", "infant", "adolescen"],
+    "Neurology and Psychiatry": ["stroke", "seizure", "delirium", "depression", "dementia"],
+    "Imaging and Diagnostics": ["imaging", "computed tomography", "magnetic resonance", "ultrasonogra", "diagnostic accuracy"],
+    "Procedures": ["central venous catheter", "lumbar puncture", "paracentesis", "intubation", "ultrasound-guided"],
+    "Patient Safety and Handoffs": ["patient safety", "handoff", "medical error", "medication error", "i-pass"],
+    "Medical Education and Well-Being": ["medical education", "burnout", "well-being", "duty hour", "resident physician"]
+  },
+  "Institution-Based Fellowships": {
+    "Patient Safety": ["patient safety", "medical error", "adverse event", "medication safety", "root cause"],
+    "Health Services Research": ["health services research", "utilization", "comparative effectiveness", "claims data", "hospital variation"],
+    "Health Policy": ["health policy", "medicare", "medicaid", "payment reform", "legislation"],
+    "Health Equity": ["health equity", "disparit", "social determinants", "structural racism", "underserved"],
+    "Medical Education": ["medical education", "curriculum", "competency-based", "resident education", "simulation"],
+    "Leadership and Operations": ["physician leader", "health system", "hospital operations", "throughput", "leadership"],
+    "Population Health": ["population health", "accountable care", "value-based", "care management", "community health"],
+    "Research Methods and Statistics": ["statistical", "study design", "causal inference", "missing data", "trial design"],
+    "Clinical Ethics": ["ethic", "informed consent", "shared decision", "autonomy"],
+    "Digital Health and Innovation": ["digital health", "artificial intelligence", "telehealth", "electronic health record", "innovation"],
+    "Workforce and Well-Being": ["burnout", "well-being", "workforce", "staffing", "physician turnover"],
+    "Patient Experience and Communication": ["patient experience", "patient satisfaction", "communication", "health literacy", "language interpret"]
+  },
+  "Correctional Medicine": {
+    "Substance Use Treatment in Custody": ["opioid use disorder", "methadone", "buprenorphine", "substance use", "extended-release naltrexone"],
+    "Overdose and Mortality after Release": ["release from prison", "after release", "post-release", "overdose death", "reentry"],
+    "HIV, Hepatitis, and STIs": ["hiv", "hepatitis c", "syphilis", "sexually transmitted", "direct-acting antiviral"],
+    "Tuberculosis and Respiratory Outbreaks": ["tubercul", "covid", "influenza", "outbreak"],
+    "Mental Health in Custody": ["mental illness", "mental health", "schizophreni", "depression", "psychiatric"],
+    "Suicide and Self-Harm Prevention": ["suicid", "self-harm", "self-injur"],
+    "Solitary Confinement and Human Rights": ["solitary confinement", "restrictive housing", "human rights", "dual loyalty", "hunger strike"],
+    "Chronic Disease Care": ["diabet", "hypertension", "chronic disease", "chronic condition", "asthma"],
+    "Women's and Perinatal Health": ["incarcerated women", "pregnan", "shackling", "women in prison"],
+    "Aging, Palliative Care, and Compassionate Release": ["older incarcerated", "aging", "compassionate release", "prison hospice", "end-of-life"],
+    "Injury, Violence, and Emergencies": ["violence", "use of force", "traumatic brain injury", "alcohol withdrawal", "death in custody"],
+    "Juvenile Justice, Policy, and Equity": ["juvenile", "mass incarceration", "medicaid", "decarceration", "racial disparit"]
+  },
+  "Health Care Administration, Leadership, and Management": {
+    "Leadership and Organizational Culture": ["leadership", "organizational culture", "change management", "physician executive"],
+    "Patient Safety and Risk Management": ["patient safety", "adverse event", "malpractice", "high reliability", "risk management"],
+    "Hospital Operations and Patient Flow": ["patient flow", "length of stay", "hospital capacity", "throughput", "bed management"],
+    "Health Care Finance and Payment": ["bundled payment", "reimbursement", "value-based", "health care spending", "pay-for-performance"],
+    "Health Policy and Regulation": ["health policy", "medicare", "medicaid", "regulat", "certificate of need"],
+    "Workforce and Staffing": ["staffing", "workforce", "nurse-to-patient", "physician shortage", "turnover"],
+    "Clinician Well-Being": ["burnout", "well-being", "moral injury", "wellness officer"],
+    "Quality Measurement": ["quality measure", "hospital compare", "performance measure", "star rating", "readmission"],
+    "Lean, Process Design, and Implementation": ["lean management", "six sigma", "implementation science", "process improvement", "workflow redesign"],
+    "Information Systems and Analytics": ["electronic health record", "analytics", "artificial intelligence", "dashboard", "telehealth"],
+    "Population Health and Equity": ["population health", "accountable care", "health equity", "social determinants", "community health"],
+    "Patient Experience and Strategy": ["patient experience", "hcahps", "consolidation", "merger", "strategic planning", "private equity"]
+  }
+}

@@ -1,0 +1,108 @@
+@import '@fontsource-variable/inter/wght.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Design tokens (RGB triplets, used by tailwind.config.js) */
+  :root {
+    color-scheme: light;
+    --canvas: 245 247 248;
+    --surface: 255 255 255;
+    --raised: 238 242 244;
+    --line: 217 224 228;
+    --ink: 22 32 38;
+    --muted: 84 98 107;
+    --accent: 18 104 100;
+    --accent-soft: 223 242 239;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --canvas: 13 19 24;
+    --surface: 22 30 36;
+    --raised: 32 42 49;
+    --line: 46 58 66;
+    --ink: 230 236 239;
+    --muted: 156 171 180;
+    --accent: 105 205 196;
+    --accent-soft: 21 54 54;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    overflow-wrap: anywhere; /* one long word must not widen the page */
+  }
+
+  table {
+    overflow-wrap: break-word; /* tables scroll in their box instead of splitting words */
+  }
+
+  input,
+  select,
+  textarea {
+    @apply border-line bg-surface text-ink;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-muted opacity-80;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: rgb(var(--accent));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.25);
+  }
+
+  * {
+    scrollbar-color: rgb(var(--muted) / 0.4) transparent;
+  }
+}
+
+/* Classes used by the older pages. New pages use the components in src/components/ui instead. */
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+
+  .btn-primary {
+    @apply rounded-md bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors
+           hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50 touch:min-h-10;
+  }
+
+  .btn-secondary {
+    @apply rounded-md border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors
+           hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50 touch:min-h-10;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-line bg-surface px-3 py-2 text-base text-ink sm:text-sm touch:min-h-10;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded bg-raised;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
